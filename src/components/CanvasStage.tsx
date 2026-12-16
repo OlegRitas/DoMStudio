@@ -381,8 +381,9 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
       ...animStyle,
     };
 
+    const nodeKey = `${node.id}_${animationReplayKey}`;
+
     const commonProps: Record<string, unknown> = {
-      key: `${node.id}_${animationReplayKey}`,
       'data-node-id': node.id,
       style: mergedStyle,
       onClick: (e: React.MouseEvent) => {
@@ -438,6 +439,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     if (node.tag === 'img') {
       return (
         <img
+          key={nodeKey}
           {...commonProps}
           src={node.attributes?.src || DEFAULT_SVG_DATA_URI}
           alt={node.attributes?.alt || node.name}
@@ -451,6 +453,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     if (node.tag === 'input') {
       return (
         <input
+          key={nodeKey}
           {...commonProps}
           type={node.attributes?.type || 'text'}
           placeholder={node.attributes?.placeholder || ''}
@@ -462,6 +465,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     if (node.tag === 'textarea') {
       return (
         <textarea
+          key={nodeKey}
           {...commonProps}
           placeholder={node.attributes?.placeholder || ''}
           readOnly={!isPreviewMode}
@@ -470,7 +474,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     }
 
     if (node.tag === 'hr') {
-      return <hr {...commonProps} />;
+      return <hr key={nodeKey} {...commonProps} />;
     }
 
     if (node.tag === 'select') {
@@ -479,7 +483,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
         .map((s) => s.trim())
         .filter(Boolean);
       return (
-        <select {...commonProps} disabled={!isPreviewMode}>
+        <select key={nodeKey} {...commonProps} disabled={!isPreviewMode}>
           {options.map((opt, idx) => (
             <option key={idx} value={opt}>
               {opt}
@@ -501,7 +505,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     const isEditingThis = editingTextId === node.id;
 
     return (
-      <Tag {...commonProps}>
+      <Tag key={nodeKey} {...commonProps}>
         {isEditingThis ? (
           <input
             type="text"
