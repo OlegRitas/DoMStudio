@@ -1,0 +1,6 @@
+{
+  "name": "DOMStudio",
+  "description": "Визуальный редактор HTML и автоматического CSS в стиле Photoshop со слоями, интерактивными элементами и анимациями.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
